@@ -152,3 +152,86 @@ smart-bike-rental-giu/
 
 **German International University (GIU)**  
 **Software Engineering — Smart Bike Rental App — Milestone 2**
+
+
+## 9. Backend API – Milestone 3
+
+### Technology Stack
+- Node.js
+- Express.js
+- PostgreSQL
+- JWT Authentication
+- bcrypt Password Hashing
+- Postman API Testing
+
+### Architecture
+
+The backend follows a layered architecture:
+
+- **Routes:** Define API endpoints and middleware.
+- **Middleware:** Handle authentication, authorization, and device authentication.
+- **Controllers:** Handle HTTP requests and responses.
+- **Services:** Contain business logic and database queries.
+- **Database:** PostgreSQL (`smart_bike_rental`).
+
+### How to Run the Backend
+
+1. Install Node.js.
+2. Install project dependencies:
+
+```bash
+npm install
+```
+
+3. Create a local environment file by copying `.env.example` to `.env`.
+4. Configure the database connection and environment variables in `.env`.
+5. Start the development server:
+
+```bash
+npm run dev
+```
+
+The API runs locally at:
+
+`http://localhost:3000`
+
+### Postman Collection
+
+The complete API collection contains 20 requests across 7 folders and has been tested using Postman's Collection Runner.
+
+**Postman Collection:** [Smart Bike Rental API](https://eltookhy123-9473178.postman.co/workspace/Malek-Moaz-Mohamed-Salaheldeen-~f50f5029-6305-4027-84fc-d9f8c6612aa3/collection/60745154-cc677880-d8a1-4a3a-a5da-c43040fa92b6?action=share&source=copy-link&creator=60745154)
+
+Exported collection: `postman/Smart Bike Rental API.postman_collection.json`
+
+### API Endpoint Traceability
+
+| Module | Endpoint | Related User Stories |
+|---|---|---|
+| Auth | POST /api/auth/register | US-001, US-002, US-004 |
+| Auth | POST /api/auth/login | US-003, US-004 |
+| Users | GET /api/users/me | US-001, US-003 |
+| Users | PATCH /api/users/me | US-001 |
+| Users | GET /api/users/me/stats | US-016, US-017 |
+| Stations | GET /api/stations | US-005, US-006 |
+| Stations | POST /api/stations | US-006, US-012 |
+| Bikes | GET /api/bikes | US-005, US-006, US-007 |
+| Bikes | POST /api/bikes | US-005, US-011 |
+| Bikes | PATCH /api/bikes/:id/status | US-028 |
+| Bikes | POST /api/bikes/:id/unlock | US-009, US-010 |
+| Bikes | GET /api/bikes/:id/lock-status | US-010 |
+| Bikes | POST /api/bikes/:id/location | US-011 |
+| Bikes | GET /api/bikes/:id/location | US-005, US-011 |
+| Rentals | POST /api/rentals/:id/end | US-017, US-019 |
+| Rentals | GET /api/rentals/history | US-016, US-019 |
+| Reports | POST /api/reports | US-028 |
+| Reports | GET /api/reports | US-028 |
+| Admin | GET /api/admin/stats | US-028 |
+
+### Testing
+
+The API was tested using Postman.
+
+Collection Runner results:
+- 25 tests passed.
+- 0 failed.
+- 0 skipped. 
