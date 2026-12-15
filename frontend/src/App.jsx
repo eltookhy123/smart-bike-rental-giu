@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useAuth } from "./context/AuthContext";
@@ -5,18 +6,15 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Bikes from "./pages/Bikes";
+
+import AdminHome from "./pages/admin/AdminHome";
+import AdminStats from "./pages/admin/AdminStats";
+import AdminStations from "./pages/admin/AdminStations";
+import AdminBikes from "./pages/admin/AdminBikes";
+import AdminReports from "./pages/admin/AdminReports";
+
 import OfflineBanner from "./components/OfflineBanner";
 import InstallButton from "./components/InstallButton";
-
-// Temporary pages until the team pages are integrated
-function Stations() {
-  return <h1>Stations – Smart Bike Rental</h1>;
-}
-
-function AdminDashboard() {
-  return <h1>Admin Dashboard</h1>;
-}
 
 function HomeRedirect() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -46,14 +44,17 @@ function App() {
         <Route path="/register" element={<Register />} />
 
         {/* Rider routes */}
-<Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
-  <Route path="/stations" element={<Stations />} />
-  <Route path="/bikes" element={<Bikes />} />
-</Route>
+        <Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
+          <Route path="/stations" element={<p>Stations page integration pending</p>} />
+        </Route>
 
         {/* Admin routes */}
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin" element={<AdminHome />} />
+          <Route path="/admin/stats" element={<AdminStats />} />
+          <Route path="/admin/stations" element={<AdminStations />} />
+          <Route path="/admin/bikes" element={<AdminBikes />} />
+          <Route path="/admin/reports" element={<AdminReports />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
