@@ -5,6 +5,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ReportDamage from "./pages/ReportDamage";
 import Stations from "./pages/Stations";
 import Bikes from "./pages/Bikes";
 import OfflineBanner from "./components/OfflineBanner";
@@ -47,6 +48,7 @@ function App() {
 <Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
   <Route path="/stations" element={<Stations />} />
   <Route path="/bikes" element={<Bikes />} />
+  <Route path="/report-damage" element={<ReportDamage />} />
 </Route>
 
         {/* Admin routes */}
