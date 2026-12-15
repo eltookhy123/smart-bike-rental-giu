@@ -1,4 +1,6 @@
+
 import axios from "axios";
+import { clearUserCache } from "../pwa/clearUserCache";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
@@ -21,9 +23,12 @@ api.interceptors.request.use((config) => {
 // Handle expired or invalid tokens.
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem("token");
+
+      // Clear cached personal data when the session expires.
+      await clearUserCache();
 
       if (window.location.pathname !== "/login") {
         window.location.assign("/login");
