@@ -1,0 +1,85 @@
+.report-page {
+  min-height: 100vh;
+  padding: 40px;
+  background-color: #F7F5F0;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+.report-page h1 {
+  margin-bottom: 10px;
+}
+
+.report-subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.report-card {
+  background-color: white;
+  max-width: 650px;
+  padding: 30px;
+  border-radius: 14px;
+  border-left: 5px solid #c49a3a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.report-card h2 {
+  margin-bottom: 25px;
+}
+
+.report-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.report-card select,
+.report-card textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.report-card textarea {
+  resize: vertical;
+}
+
+.submit-report-btn {
+  background-color: #c49a3a;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-report-btn:hover {
+  opacity: 0.85;
+}
+
+.report-message {
+  margin-top: 15px;
+  color: green;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .report-page {
+    padding: 20px;
+  }
+
+  .report-card {
+    padding: 20px;
+  }
+}
+.report-page h1 {
+  color: #111111;
+}
