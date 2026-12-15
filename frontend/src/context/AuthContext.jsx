@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -7,6 +8,7 @@ import {
 
 import { jwtDecode } from "jwt-decode";
 import api from "../api/client";
+import { clearUserCache } from "../pwa/clearUserCache";
 
 const AuthContext = createContext(null);
 
@@ -67,11 +69,13 @@ export function AuthProvider({ children }) {
   };
 
   // Logout
-  const logout = () => {
+  const logout = async () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
     setUser(null);
+
+    await clearUserCache();
   };
 
   const value = {
