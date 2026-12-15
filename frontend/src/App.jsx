@@ -10,7 +10,9 @@ import Stations from "./pages/Stations";
 import Bikes from "./pages/Bikes";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallButton from "./components/InstallButton";
-
+import History from "./pages/History";
+import Profile from "./pages/Profile";
+import Navbar from "./components/Navbar";
 
 
 function AdminDashboard() {
@@ -44,11 +46,15 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Rider routes */}
+   {/* Rider routes */}
 <Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
-  <Route path="/stations" element={<Stations />} />
-  <Route path="/bikes" element={<Bikes />} />
-  <Route path="/report-damage" element={<ReportDamage />} />
+  <Route element={<Navbar />}>
+    <Route path="/stations" element={<Stations />} />
+    <Route path="/bikes" element={<Bikes />} />
+    <Route path="/history" element={<History />} />
+    <Route path="/profile" element={<Profile />} />
+    <Route path="/report-damage" element={<ReportDamage />} />
+  </Route>
 </Route>
 
         {/* Admin routes */}
