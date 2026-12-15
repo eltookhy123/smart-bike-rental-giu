@@ -5,14 +5,11 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-
+import Stations from "./pages/Stations";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallButton from "./components/InstallButton";
 
-// Temporary pages until the team pages are integrated
-function Stations() {
-  return <h1>Stations – Smart Bike Rental</h1>;
-}
+
 
 function AdminDashboard() {
   return <h1>Admin Dashboard</h1>;
