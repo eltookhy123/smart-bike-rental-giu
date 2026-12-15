@@ -6,6 +6,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Stations from "./pages/Stations";
+import Bikes from "./pages/Bikes";
 import OfflineBanner from "./components/OfflineBanner";
 import InstallButton from "./components/InstallButton";
 
@@ -43,9 +44,10 @@ function App() {
         <Route path="/register" element={<Register />} />
 
         {/* Rider routes */}
-        <Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
-          <Route path="/stations" element={<Stations />} />
-        </Route>
+<Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
+  <Route path="/stations" element={<Stations />} />
+  <Route path="/bikes" element={<Bikes />} />
+</Route>
 
         {/* Admin routes */}
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
