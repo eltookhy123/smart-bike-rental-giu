@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 export default function ProtectedRoute({ allowedRoles }) {
   const { user, isLoading, isAuthenticated } = useAuth();
 
-  // Wait until the authentication status is checked
+  // Wait until authentication is checked
   if (isLoading) {
     return <div>Loading...</div>;
   }
@@ -14,11 +14,13 @@ export default function ProtectedRoute({ allowedRoles }) {
     return <Navigate to="/login" replace />;
   }
 
-  // Check whether the user's role is allowed
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/stations" replace />;
+  // Redirect users who do not have permission
+  if (allowedRoles && !allowedRoles.includes(user?.role)) {
+    const fallbackPath =
+      user?.role === "admin" ? "/admin" : "/stations";
+
+    return <Navigate to={fallbackPath} replace />;
   }
 
-  // Allow access
   return <Outlet />;
 }
