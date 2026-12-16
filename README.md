@@ -1,5 +1,9 @@
 # Smart Bike Rental App
 
+## 🌐 Live Application
+
+**Smart Bike Rental:** https://smart-bike-rental-giu.vercel.app/login
+
 **German International University (GIU)**  
 **Software Engineering — Milestone 2: Database Design and Implementation**
 
