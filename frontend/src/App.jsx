@@ -1,3 +1,4 @@
+
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useAuth } from "./context/AuthContext";
@@ -19,6 +20,7 @@ import AdminReports from "./pages/admin/AdminReports";
 
 import OfflineBanner from "./components/OfflineBanner";
 import InstallButton from "./components/InstallButton";
+import Navbar from "./components/Navbar";
 
 function HomeRedirect() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -48,11 +50,13 @@ function App() {
 
         {/* Rider routes */}
         <Route element={<ProtectedRoute allowedRoles={["student", "staff"]} />}>
-          <Route path="/stations" element={<Stations />} />
-          <Route path="/bikes" element={<Bikes />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/report-damage" element={<ReportDamage />} />
+          <Route element={<Navbar />}>
+            <Route path="/stations" element={<Stations />} />
+            <Route path="/bikes" element={<Bikes />} />
+            <Route path="/history" element={<History />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/report-damage" element={<ReportDamage />} />
+          </Route>
         </Route>
 
         {/* Admin routes */}
