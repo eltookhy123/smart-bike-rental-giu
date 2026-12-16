@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../../api/client";
+import { useAuth } from "../../context/AuthContext";
 
 const colors = {
   gold: "#B8812A",
@@ -33,6 +34,8 @@ const navigation = [
 ];
 
 function AdminHome() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -167,7 +170,11 @@ function AdminHome() {
     setError("");
     setReloadCount((count) => count + 1);
   }
-
+  
+  async function handleLogout() {
+    await logout();
+    navigate("/login");
+  }
   return (
     <main style={styles.page}>
       <h1 style={styles.heading}>Admin dashboard</h1>
@@ -204,6 +211,11 @@ function AdminHome() {
           </Link>
         ))}
       </nav>
+            <div style={{ marginTop: 28 }}>
+        <button type="button" onClick={handleLogout} style={styles.button}>
+          Logout
+        </button>
+      </div>
     </main>
   );
 }
