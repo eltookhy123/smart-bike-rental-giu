@@ -173,6 +173,7 @@ function AdminBikes() {
       fontFamily: "Arial, sans-serif",
     },
     heading: {
+      color: colors.text,
       margin: "0 0 20px",
       fontSize: "clamp(1.6rem, 5vw, 2rem)",
     },
@@ -184,6 +185,7 @@ function AdminBikes() {
       backgroundColor: "#FFFFFF",
     },
     sectionHeading: {
+      color: colors.text,
       margin: "0 0 16px",
       fontSize: "1.25rem",
     },

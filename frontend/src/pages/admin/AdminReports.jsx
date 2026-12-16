@@ -96,7 +96,7 @@ function AdminReports() {
             marginBottom: 20,
           }}
         >
-          <h1 style={{ fontSize: 24, margin: 0 }}>Damage reports</h1>
+         <h1 style={{ color: colors.text, fontSize: 24, margin: 0 }}>Damage reports</h1>
           <button onClick={refreshReports} style={buttonStyle} type="button">
             Refresh
           </button>
@@ -131,7 +131,7 @@ function AdminReports() {
                     padding: 16,
                   }}
                 >
-                  <h2 style={{ fontSize: 18, margin: "0 0 12px" }}>
+                  <h2 style={{ color: colors.text, fontSize: 18, margin: "0 0 12px" }}>
                     Report #{report.problem_id}
                   </h2>
                   <dl

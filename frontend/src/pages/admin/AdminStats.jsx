@@ -108,7 +108,7 @@ function AdminStats() {
 
   return (
     <main style={pageStyle}>
-      <h1 style={{ marginTop: 0, fontSize: "1.75rem" }}>Admin statistics</h1>
+     <h1 style={{ color: "#111111", marginTop: 0, fontSize: "1.75rem" }}>Admin statistics</h1>
 
       <div
         style={{
@@ -128,7 +128,7 @@ function AdminStats() {
       </div>
 
       <section style={{ ...cardStyle, marginTop: "24px" }}>
-        <h2 style={{ marginTop: 0, fontSize: "1.25rem" }}>Bikes by status</h2>
+        <h2 style={{ color: "#111111", marginTop: 0, fontSize: "1.25rem" }}>Bikes by status</h2>
 
         <div style={{ display: "grid", gap: "16px" }}>
           {statusBars.map(([label, number, color]) => {
