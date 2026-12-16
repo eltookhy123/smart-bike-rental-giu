@@ -235,3 +235,232 @@ Collection Runner results:
 - 25 tests passed.
 - 0 failed.
 - 0 skipped. 
+
+---
+
+## 10. Frontend Application – Milestone 4
+
+The fourth and final milestone introduces the frontend application, providing a complete user interface for GIU students, staff, and administrators.
+
+### Technology Stack
+
+- **React:** Frontend user interface.
+- **Vite:** Development server and build tool.
+- **React Router:** Client-side navigation and protected routes.
+- **Axios:** HTTP communication with the backend API.
+- **Leaflet and React Leaflet:** Interactive maps.
+- **html5-qrcode:** QR code scanning.
+- **vite-plugin-pwa:** Progressive Web App functionality.
+
+### Rider Features
+
+The rider interface provides the following functionality:
+
+| Page | Description |
+|---|---|
+| Login | Allows registered GIU users to log in. |
+| Register | Allows eligible users to create an account. |
+| Stations | Displays available stations and bike availability. |
+| Bikes | Displays bike information and availability. |
+| History | Displays previous rental activity. |
+| Profile | Displays and allows users to edit profile information. |
+| Report Damage | Allows users to report damaged bikes. |
+
+### Administrator Features
+
+The administrator interface provides tools for managing and monitoring the bike rental system.
+
+| Page | Description |
+|---|---|
+| Admin Dashboard | Main administration interface. |
+| Statistics | Displays system statistics. |
+| Stations Management | Allows administrators to manage stations. |
+| Bikes Management | Allows administrators to manage bikes. |
+| Reports Management | Allows administrators to review reported bike problems. |
+
+---
+
+## 11. Authentication and Routing
+
+The frontend uses JWT-based authentication integrated with the backend API.
+
+### Authentication Features
+
+- Login and registration.
+- JWT token storage and authentication headers.
+- Protected routes for authenticated users.
+- Role-based access control for students, staff, and administrators.
+- Automatic logout when an unauthorized response (401) is received.
+- Profile management.
+- Logout functionality.
+
+### Application Routes
+
+**Public Routes**
+- `/login`
+- `/register`
+
+**Rider Routes**
+- `/stations`
+- `/bikes`
+- `/history`
+- `/profile`
+- `/report-damage`
+
+**Administrator Routes**
+- `/admin`
+- `/admin/stats`
+- `/admin/stations`
+- `/admin/bikes`
+- `/admin/reports`
+
+---
+
+## 12. Progressive Web App (PWA) and Offline Support
+
+The application includes Progressive Web App functionality to improve accessibility and provide a better user experience.
+
+Implemented features include:
+
+- Web App Manifest.
+- Service Worker.
+- Application installation support.
+- Offline fallback page.
+- Offline status notification.
+- Caching of selected API GET requests and map tiles.
+- User-specific cache clearing during logout and authentication expiration.
+
+The application can be installed on supported devices through the browser's installation functionality.
+
+---
+
+## 13. Running the Complete Application
+
+The project consists of two main parts: the backend API and the React frontend.
+
+### Prerequisites
+
+- Node.js and npm.
+- PostgreSQL.
+- Git.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/eltookhy123/smart-bike-rental-giu.git
+cd smart-bike-rental-giu
+```
+
+### 2. Configure the Backend
+
+Install the backend dependencies:
+
+```bash
+npm install
+```
+
+Copy `.env.example` to `.env` and configure the required environment variables, including the PostgreSQL database connection and authentication secrets.
+
+Make sure the PostgreSQL database is configured and the required schema and sample data have been applied.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+The backend API runs at:
+
+`http://localhost:3000`
+
+### 3. Configure the Frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Copy `frontend/.env.example` to `frontend/.env`.
+
+Configure the API URL:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The Vite development server will display the local frontend address in the terminal, normally:
+
+`http://localhost:5173`
+
+Both the backend and frontend must be running for the complete application to function correctly.
+
+### 4. Production Build
+
+To generate a production build of the frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+To preview the production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## 14. Final Application Testing
+
+The application was tested across both rider and administrator interfaces.
+
+### Backend API Testing
+
+The backend API was tested using Postman Collection Runner.
+
+- 25 tests passed.
+- 0 failed.
+- 0 skipped.
+
+### Rider Interface Testing
+
+The rider interface was manually tested, including:
+
+- Login and logout.
+- Stations and bike availability.
+- Bikes page.
+- Rental history.
+- Profile information.
+- Profile editing.
+- Damage reporting interface.
+
+### Administrator Interface Testing
+
+The administrator interface was tested by the project team, including:
+
+- Administrator dashboard.
+- Statistics.
+- Station management.
+- Bike management.
+- Reports management.
+- Administrator logout.
+
+The rider and administrator testing stages were completed successfully.
+
+### Final Integration
+
+All project pull requests were merged into the `main` branch, bringing the database, backend API, authentication, rider interface, administrator interface, and PWA functionality together.
+
+---
+
+**German International University (GIU)**  
+**Software Engineering — Smart Bike Rental App — Final Milestone**
